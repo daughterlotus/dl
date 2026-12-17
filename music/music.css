@@ -36,7 +36,7 @@ body {
 
 @media screen and (max-width: 501px) {
  .musicSocialLinks {width:8rem;}
- #newRelease {background-image:url(../images/DL/MfP004.2.jpg);background-repeat:no-repeat;background-size:cover;min-height:75vh;display:flex;align-items:flex-end;}
+ #newRelease {background-image:url(/images/DL/MfP004.2.jpg);background-repeat:no-repeat;background-size:cover;min-height:75vh;display:flex;align-items:flex-end;}
  #newRelease h1 {font-size:40px;text-align:center;width:100%;}
  #newRelease h1 {text-align:center;width:100%;}
  #newRelease .header {justify-content:center;max-width:100%;text-align:center;}
@@ -50,7 +50,7 @@ body {
 
 @media screen and (min-width: 502px) {
  .musicSocialLinks {width:9rem;}
- #newRelease {background-image:url(../images/DL/MfP004.2.jpg);background-repeat:no-repeat;background-size:cover;width:100%;min-height:75vh;height:auto;display:flex;align-items:center;}
+ #newRelease {background-image:url(/images/DL/MfP004.2.jpg);background-repeat:no-repeat;background-size:cover;width:100%;min-height:75vh;height:auto;display:flex;align-items:center;}
  #newRelease .container {display:flex;align-items:center;justify-content:center;}
  #newRelease .header {justify-content:flex-end;max-width:33%;text-align:center;}
  .newCover {max-width:33%;margin-left:1rem;}
