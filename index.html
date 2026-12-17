@@ -1,14 +1,123 @@
 <!DOCTYPE html>
-  <head>
-    <title>Under Maintenance | Daughter Lotus</title>
-    <link rel="stylesheet" href="nav.css">
-    <link rel="canonical" href="https://daughterlotus.com">
-  </head>
-  <body style="background-image:linear-gradient(to bottom, hsl(289, 71%, 14%), black);height:100vh;">
-    <div style="width:100%;display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;">
-        <img src="dlHorizontal.webp" height="132" width="1000" style="max-width:50vw;height:auto;">
-        <p style="font-size:18px;color:white;font-family:Verdana;font-weight:bold;"><br><br>daughterlotus.com is currently under maintenance. It will be back to normal within the next 12 hours.<br><br></p>
-        <img src="images/const.gif" style="display:block;">
+<!-- Site developed by Brian M. Dyer-->
+<html lang="en">
+ <head>
+  <title>Daughter Lotus</title>
+  <link rel="canonical" href="https://daughterlotus.com">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="nav.css">
+  <meta name="description" content="Daughter Lotus is the alternative-pop music project of American singer-songwriter Sam Emerizy. Beginning with &quot;After You&quot; on August 11th, 2023, he's released numerous albums, EPs, and singles under his label Stages of Grief Records.">
+  <meta name="googlebot" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+
+  <meta property="og:url" content="https://daughterlotus.com">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/releases/IHATEMUSIC.webp">
+  <meta property="og:title" content="Daughter Lotus">
+  <meta property="og:description" content="The official website for Boise’s own Daughter Lotus.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="daughterlotus.com">
+  <meta property="twitter:url" content="https://daughterlotus.com">
+  <meta name="twitter:title" content="Daughter Lotus">
+  <meta name="twitter:description" content="The official website for Boise’s own Daughter Lotus.">
+  <meta name="twitter:image" content="images/releases/IHATEMUSIC.webp">
+
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Daughter Lotus" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <meta name="msapplication-TileColor" content="#f0eedf">
+  <meta name="theme-color" content="#000000">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script>
+
+   $(document).ready(function(){
+    $("#MenuButton").click(function(){
+     $("#screen-mobile-nav").fadeToggle(200);
+    });
+   });
+
+   $(document).ready(function(){
+    $("#InMenuButton").click(function(){
+     $("#screen-mobile-nav").fadeToggle(200);
+    });
+   });
+
+  </script>
+ </head>
+ <body>
+  <div>
+   <div class="desktop-menubar" style="top:0;position:fixed;width:100%;background-color:black;min-height:56px;width:100%;align-items:center;padding:12px;z-index:10;justify-content: center;">
+    <!-- <a href="./" style="max-width:50%;display:flex;align-items:center;" aria-label="Visit the homepage of daughterlotus.com">
+     <img src="dlHorizontal.webp" width="1000" height="132" alt="The logo for Daughter Lotus." style="height:40px;width:auto;">
+    </a> -->
+    <div class="pagelinks" style="justify-content: center;width: 100%;">
+     <ul style="list-style-type:none;display:flex;justify-content:flex-end;">
+      <li><a href="./about">ABOUT</a></li>
+      <li><a href="./music">MUSIC</a></li>
+      <li><a href="./gallery">GALLERY</a></li>
+      <li style="margin-right:0;"><a href="./shows">SHOWS</a></li>
+     </ul>
     </div>
-  </body>
+   </div>
+   <div class="mobile-menubar" style="top:0;position:fixed;width:100%;background-color:black;width:100%;align-items:center;padding:10px;z-index:10;justify-content:flex-start;">
+    <a style="display:flex;align-items:center;justify-content:center;margin:8px;border:none;" id="MenuButton">
+     <img src="hamburg.webp" width="24" height="24" style="border-radius:2px;" alt="Menu symbol, three short horizontal lines stacked on top of each other.">
+    </a>
+    <img src="dlHorizontal.webp" alt="The logo for Daughter Lotus." width="1000" height="132" style="width:auto;max-width:75%;height:36px;justify-self:center;margin-left:8px;">
+    <div id="screen-mobile-nav" style="display:none;">
+     <a id="InMenuButton" style="padding:0.5rem;display:flex;border:none;">
+      <img src="hamburg.webp" alt="Close mobile menu icon" aria-label="Click to close the list of pages on daughterlotus.com" width="24" height="24">
+     </a>
+
+     <ul style="list-style-type:none;">
+      <li><a href="#" style="color:gray;border:none;" id="home" aria-label="The home page of Daughter Lotus's website." target="_self">HOME</a></li>
+      <li><a href="./about" id="about" aria-label="The about page of Daughter Lotus's website." target="_self">ABOUT</a></li>
+      <li><a href="./music" aria-label="The music page of Daughter Lotus's website." target="_self">MUSIC</a></li>
+      <li><a href="./gallery" id="gallery" aria-label="The gallery page of Daughter Lotus's website." target="_self">GALLERY</a></li>
+      <li><a href="./shows" id="shows" aria-label="The shows page of Daughter Lotus's website." target="_self">SHOWS</a></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <!-- <section id="mobile-promo" style="background-color:#f0f0f0;min-height:100px;position:fixed;width:100%;align-items:flex-end;text-align:center;font-family:Neuton;z-index:0;">
+    <div class="marquee" style="width:100%;"><p style="color:black;font-size:16px;"><span style="font-family:Neuton-Bold;"><i>Music For Posing<br></i></span><a href="./music#ep" style="text-decoration:none;color:black;">THE NEW EP, CLICK HERE TO LISTEN</a></p></div>
+  </section>  -->
+  <section id="hero" style="background-repeat:no-repeat;background-position:center center;z-index:-1;display:flex;align-items:center;min-height:90vh;background-size:cover;">
+   <div class="hero-mobile" style="text-align:center;flex-wrap:wrap;justify-content:center;align-items:center;padding:2rem;width:100%;min-height:100vh;gap:1rem;">
+    <!-- <picture style="max-width:90%;height:auto;aspect-ratio:1/1;">
+     <a href="./music#ep"><img src="images/releases/MusicForPosing.jpg" height="2048" width="2048" style="width:87.5%;height:auto;" alt="The cover art for Daughter Lotus's latest project, entitled &quot;Music For Posing&quot;."></a>
+    </picture> -->
+   </div>
+   <video autoplay muted loop playsinline id="bg-video">
+        <source src="images/DL_indexBG.mp4" type="video/mp4">
+        Your browser does not support the video tag
+    </video>
+   <!-- <div class="hero-desktop" style="text-align:center;flex-wrap:wrap;justify-content:center;align-items:center;padding:2rem;width:100%;min-height:95vh;gap:1rem;">
+    <div>
+     <h1 style="color:hsl(169 5% 90% / 1);font-family:Neuton-Bold;max-width:100%;float:center;text-shadow:6px 6px #000000;line-height:1;margin-bottom:1rem;">Music For Posing</h1>
+     <h2 style="font-family:Neuton;font-size:24px;color:hsl(170.77deg 51.18% 75.1%);text-shadow:2px 2px #000000;">New EP Now Out<br><a href="./music/?id=music-for-posing" style="text-decoration:none;color:hsl(170.77deg 51.18% 75.1%);">Click here to learn more →</a></h2>
+    </div>
+    <picture style="max-width:30%;height:auto;aspect-ratio:1/1;">
+     <a href="./music/?id=music-for-posing"><img src="images/releases/MusicForPosing.jpg" height="2048" width="2048" style="width:100%;height:auto;" alt="The cover art for Daughter Lotus's latest project, entitled &quot;Music For Posing&quot;."></a>
+    </picture>
+   </div> -->
+  </section>
+  <div class="footer">
+   <div>
+    <p style="color:white;font-family:Verdana,sans-serif;font-size:12px;height:auto;text-align:center;">©2026 Daughter Lotus.</p>
+     <ul class="footerSocialBar" style="display:flex;flex-wrap:nowrap;">
+      <li><a href="https://instagram.com/dtrlts" target="_blank" aria-label="View Daughter Lotus's Instagram profile."><img src="images/social/insta.svg" width="30" height="30"></a></li>
+      <li><a href="https://www.youtube.com/@daughterlotus" target="_blank" aria-label="View Daughter Lotus's YouTube profile."><img src="images/social/yt.white.svg" width="30" height="30"></a></li>
+      <li><a href="https://open.spotify.com/artist/5QhJD4HYFkBDWG4qTYPwj5" target="_blank" aria-label="View Daughter Lotus's Spotify profile."><img src="images/social/spoofywhite.svg" width="30" height="30"></a></li>
+      <li><a href="https://music.apple.com/gb/artist/daughter-lotus/1695284740" target="_blank" aria-label="View Daughter Lotus's Apple Music profile."><img src="images/social/appelwhite.svg" width="30" height="30"></a></li>
+    </ul>
+   </div>
+  </div>
+ </body>
 </html>
