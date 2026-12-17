@@ -3,16 +3,18 @@
 <html lang="en">
  <head>
   <title>Music | Daughter Lotus</title>
+  <link rel="canonical" href="https://daughterlotus.com/music">
+  <meta name="description" content="The official website for the music of Boise's Daughter Lotus.">
   <link rel="stylesheet" href="../nav.css">
-  <link rel="stylesheet" href="release.css">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="googlebot" content="notranslate">
+  <link rel="stylesheet" href="music.css">
   <meta name="theme-color" content="#000000">
+  <meta name="googlebot" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="utf-8">
 
   <meta property="og:url" content="https://daughterlotus.com/music">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/releases/personhouse.webp">
+  <meta property="og:image" content="../images/releases/IHATEMUSIC.webp">
   <meta property="og:title" content="Music | Daughter Lotus">
   <meta property="og:description" content="The official website for the music of Boise’s own Daughter Lotus.">
 
@@ -21,7 +23,7 @@
   <meta property="twitter:url" content="https://daughterlotus.com/music">
   <meta name="twitter:title" content="Music | Daughter Lotus">
   <meta name="twitter:description" content="The official website for the music of Boise’s own Daughter Lotus">
-  <meta name="twitter:image" content="images/releases/personhouse.webp">
+  <meta name="twitter:image" content="../images/releases/IHATEMUSIC.webp">
 
   <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
@@ -30,35 +32,36 @@
   <meta name="apple-mobile-web-app-title" content="Daughter Lotus" />
   <link rel="manifest" href="../favicon/site.webmanifest" />
   <meta name="msapplication-TileColor" content="#f0eedf">
+  <meta name="theme-color" content="#000000">
  </head>
  <body>
   <div style="background-color:black;min-height:56px;width:100%;top:0;position:fixed;">
-   <div class="desktop-menubar" style="top:0;position:fixed;width:100%;background-color:black;height:max(60px,5.5556vh);width:100%;align-items:center;padding:12px;z-index:10;justify-content:space-between;">
+   <div class="desktop-menubar" style="top:0;position:fixed;width:100%;background-color:black;min-height:56px;width:100%;align-items:center;padding:12px;z-index:10;justify-content:space-between;">
     <a href="../" style="max-width:50%;display:flex;align-items:center;" aria-label="Visit the homepage of daughterlotus.com">
-     <img src="../dlHorizontal.webp" width="1000" height="132" alt="The logo for Daughter Lotus." style="width:auto;">
+     <img src="../dlHorizontal.webp" width="1000" height="132" alt="The logo for Daughter Lotus." style="height:40px;width:auto;">
     </a>
     <div class="pagelinks">
      <ul style="list-style-type:none;display:flex;justify-content:flex-end;">
       <li><a href="../about">ABOUT</a></li>
-      <li><a href="../music">MUSIC</a></li>
+      <li><a style="color:gray;" href="#">MUSIC</a></li>
       <li><a href="../gallery">GALLERY</a></li>
       <li style="margin-right:0;"><a href="../shows">SHOWS</a></li>
      </ul>
     </div>
    </div>
-   <div class="mobile-menubar" style="top:0;position:fixed;width:100%;background-color:black;align-items:center;height:max(60px,5.5556vh);padding:10px;z-index:10;justify-content:flex-start;">
+   <div class="mobile-menubar" style="top:0;position:fixed;width:100%;background-color:black;width:100%;align-items:center;padding:10px;z-index:10;justify-content:flex-start;">
     <a style="display:flex;align-items:center;justify-content:center;margin:8px;border:none;" id="MenuButton">
      <img src="../hamburg.webp" width="24" height="24" style="border-radius:2px;" alt="Menu symbol, three short horizontal lines stacked on top of each other.">
     </a>
-    <img src="../dlHorizontal.webp" alt="The logo for Daughter Lotus." style="max-width:85%;height:auto;max-height:3vh;min-height:40px;justify-self:center;margin-left:8px;"></img>
+    <img src="../dlHorizontal.webp" alt="The logo for Daughter Lotus." style="max-width:75%;height:auto;max-height:36px;justify-self:center;margin-left:8px;"></img>
     <div id="screen-mobile-nav" style="display:none;">
      <a id="InMenuButton" style="padding:0.5rem;display:flex;border:none;">
-      <img src="../hamburg.webp" alt="Close mobile menu icon" aria-label="Click to close the list of pages on itsybitsyband.com" width="24" height="24">
+      <img src="../hamburg.webp" alt="Close mobile menu icon" aria-label="Click to close the list of pages on daughterlotus.com" width="24" height="24">
      </a>
      <ul style="list-style-type:none;">
       <li><a href="../" id="home" aria-label="The home page of Daughter Lotus's website." target="_self">HOME</a></li>
       <li><a href="../about" id="about" aria-label="The about page of Daughter Lotus's website." target="_self">ABOUT</a></li>
-      <li><a href="../music" id="music" aria-label="The music page of Daughter Lotus's website." target="_self">MUSIC</a></li>
+      <li><a href="#" style="color:gray;border:none;" id="music" aria-label="The music page of Daughter Lotus's website (current page)." target="_self">MUSIC</a></li>
       <li><a href="../gallery" id="gallery" aria-label="The gallery page of Daughter Lotus's website." target="_self">GALLERY</a></li>
       <li><a href="../shows" id="shows" aria-label="The shows page of Daughter Lotus's website." target="_self">SHOWS</a></li>
      </ul>
@@ -80,176 +83,247 @@
     });
    });
 
-   const params = new URLSearchParams(window.location.search);
-   const releaseId = params.get("id");
-   if (!releaseId) {
-    console.error("No release id provided");
-   } else {
-    const jsonPath = `${releaseId}.json`;
-
-    fetch(jsonPath)
-     .then(response => {
-      if (!response.ok) {
-       throw new Error("Release not found");
-      }
-      return response.json();
-     })
-     .then(data => {
-      console.log("release data:", data);
-      const root = document.querySelector(':root');
-      root.style.setProperty('--lightMain', data.lightMain);
-      root.style.setProperty('--darkMain', data.darkMain);
-      root.style.setProperty('--accent', data.accent);
-      document.title = data.title + " (" + data.type + ") | Daughter Lotus";
-      document.querySelector(".release-title").textContent = data.title;
-      document.querySelector(".release-type").textContent = data.type;
-      document.querySelector(".release-date").textContent = data.releaseDate;
-      document.querySelector(".release-cover").src = data.coverArt;
-      document.querySelector(".runtime").textContent = data.releaseLength;
-      document.querySelector(".credits").innerHTML = data.credits;
-      document.querySelector(".label").innerHTML = data.label;
-      if (!data.bgImage) {
-       document.querySelector(".headerText").style.backgroundAttachment = "scroll";
-       document.querySelector(".headerText").style.backgroundSize = "contain";
-       let bGradient = "linear-gradient(to bottom, black, var(--darkMain))";
-       document.querySelector(".headerText").style.backgroundImage = bGradient;
-      } else {
-       document.querySelector(".headerText").style.backgroundAttachment = "fixed";
-       document.querySelector(".headerText").style.backgroundSize = "cover";
-       let bgURL = "url(" + data.bgImage + ")";
-       document.querySelector(".headerText").style.backgroundImage = bgURL;
-      }
-
-      let tracklist = document.querySelector(".tracklist");
-      data.tracks.forEach(track => {
-       let tr = document.createElement("tr");
-       let trackCell = document.createElement("td");
-       let timeCell = document.createElement("td");
-       trackCell.textContent = `${track.number}. ${track.title}`;
-       timeCell.textContent = `${track.length}`;
-       timeCell.style.textAlign = "right";
-       tr.appendChild(trackCell);
-       tr.appendChild(timeCell);
-       tracklist.appendChild(tr);
-      });
-
-      if (data.links.spotify) {
-       document.getElementById("spotify").href = data.links.spotify;
-      } else {
-       document.getElementById("spotify").parentElement.style.display = "none";
-      }
-      if (data.links.appleMusic) {
-       document.getElementById("appleMusic").href = data.links.appleMusic;
-      } else {
-       document.getElementById("appleMusic").parentElement.style.display = "none";
-      }
-      if (data.links.youtube) {
-       document.getElementById("youtube").href = data.links.youtube;
-      } else {
-       document.getElementById("youtube").parentElement.style.display = "none";
-      }
-      if (data.links.youtubeMusic) {
-       document.getElementById("youtubeMusic").href = data.links.youtubeMusic;
-      } else {
-       document.getElementById("youtubeMusic").parentElement.style.display = "none";
-      }
-      if (data.links.bandcamp) {
-       document.getElementById("bandcamp").href = data.links.bandcamp;
-      } else {
-       document.getElementById("bandcamp").parentElement.style.display = "none";
-      }
-     })
-     .catch(error => {
-      console.error("Release not found");
-     });
-   }
-
   </script>
-<div style="background-color:var(--darkMain);">
-  <div class="headerText">
-   <h1 class="release-title">.</h1>
-   <h3><span class="release-type">.</span> | <span class="release-date">.</span></h3>
-  </div>
-  <div class="content-box" style="min-height:50vh;gap:1rem;">
-   <picture>
-    <img class="release-cover" src="../images/loadingArt.jpg" width="700" height="700">
-   </picture>
-   <div class="text-half">
-   <div style="width:100%;display:flex;flex-wrap:wrap;gap:0.5rem;">
-    <h2>Tracklist:</h2>
-    <table style="width:100%;">
-     <tbody class="tracklist">
-      <tr>
-       <th style="text-align:left;width:85%;display:none;">Track:</th>
-       <th style="text-align:right;width:15%;display:none;">Runtime:</th>
-      </tr>
-      <!-- <tr>
-       <td style="padding-top:0;">1. pirouette</td>
-       <td style="text-align:right;padding-top:0;">3:12</td>
-      </tr>
-      <tr>
-       <td>2. doodle1 (we're almost home)</td>
-       <td style="text-align:right;">0:56</td>
-      </tr>
-      <tr>
-       <td>3. tORSo, or, touchmeTouchMeTOUCHME</td>
-       <td style="text-align:right;">3:16</td>
-      </tr>
-      <tr>
-       <td>4. doodle2 (do you like me?)</td>
-       <td style="text-align:right;">1:49</td>
-      </tr>
-      <tr>
-       <td>5. ADDICTS</td>
-       <td style="text-align:right;">2:59</td>
-      </tr>
-      <tr>
-       <td>6. doodle3 (a tribute to no one in particular)</td>
-       <td style="text-align:right;">0:55</td>
-      </tr>
-      <tr>
-       <td>4. doodle2 (do you like me?)</td>
-       <td style="text-align:right;">1:49</td>
-      </tr>
-      <tr>
-       <td>5. ADDICTS</td>
-       <td style="text-align:right;">2:59</td>
-      </tr>
-      <tr>
-       <td>6. doodle3 (a tribute to no one in particular)</td>
-       <td style="text-align:right;">0:55</td>
-      </tr>
-      <tr>
-       <td style="padding-bottom:0;">7. Vigilante</td>
-       <td style="text-align:right;padding-bottom:0;">4:35</td>
-      </tr> -->
-     </tbody>
-    </table>
+  <section id="newRelease" style="background:none;height:10vh;max-height:10vh;min-height:1vh;">
+   <div class="container" style="height:100%;margin-top:2.5%;min-height:60%;display:none;">
+    <div class="header" style="margin-top:48px;flex-wrap:wrap;">
+     <h1 style="color:white;font-family:Neuton-Bold;width:100%;">Music for Posing</h1>
+     <h2 style="font-family:Neuton;width:100%;color:#f3f3f3;margin-top:12px;">NEW EP OUT NOW</h2>
+    </div>
+    <div class="newCover">
+     <a href="./releases/?id=music-for-posing">
+      <picture>
+       <img src="../images/releases/MusicForPosing.jpg" width="2178" height="2178" alt="The cover art for Daughter Lotus's latest project, entitled &quot;Music for Posing&quot;." style="width:100%;height:auto;">
+      </picture>
+     </a>
+    </div>
    </div>
-   <div style="width:100%;border-top:2px solid var(--lightMain);border-bottom:2px solid var(--lightMain);padding:1rem 0;">
-    <h2 style="margin-bottom:1rem;">Listen:</h2>
-    <ul class="listen-bar">
-      <li><a id="spotify" target="_blank" aria-label=""><img src="../images/social/spoofywhite.svg" width="37.5" height="37.5"></a></li>
-      <li><a id="appleMusic" target="_blank" aria-label=""><img src="../images/social/appelwhite.svg" width="37.5" height="37.5"></a></li>
-      <li><a id="youtube" target="_blank" aria-label=""><img src="../images/social/yt.white.svg" width="37.5" height="37.5"></a></li>
-      <li><a id="youtubeMusic" target="_blank" aria-label=""><img src="../images/social/ytm.white.svg" width="37.5" height="37.5"></a></li>
-      <li><a id="bandcamp" target="_blank" aria-label=""><img src="../images/social/bc.white.svg" width="37.5" height="37.5"></a></li>
-    </ul>
+  </section>
+  <section id="album">
+  <div class="container">
+   <div class="header" style="margin-top:48px;">
+    <img src="../images/albumsHeader.webp" width="351" height="95" style="max-width:80vw;height:auto;">
    </div>
-   <div style="width:100%;">
-    <h2 style="margin-bottom:1rem;">Details:</h2>
-    <p style="color:var(--whte);">Total Runtime: <span class="runtime"></span>.<br><br>
-       <span class="credits">.</span><br><br><span class="label"></p>
+   <div class="image-container" style="display:flex;">
+    <div class="release">
+     <a href="./releases/?id=verso">
+      <picture>
+       <img src="../images/releases/verso.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's album entitled &quot;Verso&quot;.">
+      </picture>
+      <i>Verso</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=person-house">
+      <picture>
+       <img src="../images/releases/personhouse.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's album entitled &quot;Person House&quot;.">
+      </picture>
+      <i>Person House</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=proof-of-concept">
+      <picture>
+       <img src="../images/releases/proofofconcept.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's album entitled &quot;Proof of Concept&quot;.">
+      </picture>
+      <i>Proof of Concept</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=plasencia">
+      <picture>
+       <img src="../images/releases/plasencia.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's album entitled &quot;Plasencia&quot;.">
+      </picture>
+      <i>Plasencia</i>
+     </a>
+    </div>
    </div>
   </div>
+  </section>
+  <section id="ep">
+  <div class="container">
+   <div class="header" style="margin-top:48px;">
+    <img src="../images/epsHeader.webp" width="182" height="102" style="max-width:80vw;height:auto;">
+   </div>
+   <div class="image-container" style="display:flex;">
+    <div class="release">
+     <a href="./releases/?id=protoverso">
+      <picture>
+       <img src="../images/releases/protoverso.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's EP entitled &quot;Protoverso&quot;.">
+      </picture>
+      <i>Protoverso</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=music-for-posing">
+      <picture>
+       <img src="../images/releases/MusicForPosing.jpg" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's EP entitled &quot;Music for Posing&quot;.">
+      </picture>
+      <i>Music for Posing</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=i-hate-music-and-musicians">
+      <picture>
+       <img src="../images/releases/IHATEMUSIC.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's EP entitled &quot;I HATE MUSIC & MUSICIANS&quot;.">
+      </picture>
+      <i>I HATE MUSIC & MUSICIANS</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=forever">
+      <picture>
+       <img src="../images/releases/forever.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's EP entitled &quot;Forever&quot;.">
+      </picture>
+      <i>Forever</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=driftwood">
+      <picture>
+       <img src="../images/releases/driftwood.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's EP entitled &quot;Driftwood&quot;.">
+      </picture>
+      <i>Driftwood</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=january">
+      <picture>
+       <img src="../images/releases/january.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's EP entitled &quot;January&quot;.">
+      </picture>
+      <i>January</i>
+     </a>
+    </div>
+   </div>
   </div>
-</div>
+  </section>
+  <section id="single">
+  <div class="container">
+   <div class="header" style="margin-top:48px;">
+    <img src="../images/singlesHeader.webp" width="424" height="100" style="max-width:80vw;height:auto;">
+   </div>
+   <div class="image-container" style="display:flex;flex-wrap:wrap;">
+    <div class="release">
+     <a href="./releases/?id=this-is-not-a-joke">
+      <picture>
+       <img src="../images/releases/thisisnotajoke.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;This is Not a Joke&quot;.">
+      </picture>
+      <i>This is Not a Joke</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=dayshift">
+      <picture>
+       <img src="../images/releases/dayshift.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Dayshift&quot;.">
+      </picture>
+      <i>Dayshift</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=i-do-it-all-for-you">
+      <picture>
+       <img src="../images/releases/DOITALLSINGLE.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;I DO IT ALL FOR YOU&quot;.">
+      </picture>
+      <i>I DO IT ALL FOR YOU</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=me-at-my-worst">
+      <picture>
+       <img src="../images/releases/personhouse.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Me, at My Worst&quot;.">
+      </picture>
+      <i>Me, at My Worst</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=tell-the-doctor">
+      <picture>
+       <img src="../images/releases/tellthedoctor.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Tell the Doctor&quot;.">
+      </picture>
+      <i>Tell the Doctor</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=watch-glarebride-remix">
+      <picture>
+       <img src="../images/releases/watchglarebride.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Glarebride's remix of Daughter Lotus's song &quot;Watch&quot;.">
+      </picture>
+      <i>Watch (Glarebride Remix)</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=spirit">
+      <picture>
+       <img src="../images/releases/spirit.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Spirit&quot;.">
+      </picture>
+      <i>Spirit</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=if-it-all-stayed-the-same">
+      <picture>
+       <img src="../images/releases/ifitallstayedthesame.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;If It All Stayed the Same&quot;.">
+      </picture>
+      <i>If It All Stayed the Same</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=standards">
+      <picture>
+       <img src="../images/releases/standards.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Standards&quot;.">
+      </picture>
+      <i>Standards</i>
+     </a>
+    </div>
+    <!-- <div class="release">
+     <a href="./releases/?id=flight">
+      <picture>
+       <img src="../images/releases/flight.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Flight&quot;.">
+      </picture>
+      <i>Flight</i>
+     </a>
+    </div> -->
+    <div class="release">
+     <a href="./releases/?id=lighthouse">
+      <picture>
+       <img src="../images/releases/lighthouse.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Lighthouse&quot;.">
+      </picture>
+      <i>Lighthouse</i>
+     </a>
+    </div>
+    <!-- <div class="release">
+     <a href="./releases/?id=victimless-crime">
+      <picture>
+       <img src="../images/releases/victimlesscrime.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Victimless Crime&quot;.">
+      </picture>
+      <i>Victimless Crime</i>
+     </a>
+    </div> -->
+    <div class="release">
+     <a href="./releases/?id=daughter-lotus">
+      <picture>
+       <img src="../images/releases/plasencia.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;Daughter Lotus&quot;.">
+      </picture>
+      <i>Daughter Lotus</i>
+     </a>
+    </div>
+    <div class="release">
+     <a href="./releases/?id=after-you">
+      <picture>
+       <img src="../images/releases/afteryou.webp" loading="lazy" width="3000" height="3000" alt="The cover art for Daughter Lotus's single entitled &quot;After You&quot;.">
+      </picture>
+      <i>After You</i>
+     </a>
+    </div>
+   </div>
+  </div>
+  </section>
   <div class="footer">
    <div>
-    <p style="color:white;font-family:Verdana,sans-serif;height:auto;text-align:center;">©2026 Daughter Lotus.</p>
+    <p style="color:white;font-family:Verdana,sans-serif;font-size:12px;height:auto;text-align:center;">©2026 Daughter Lotus.</p>
      <ul class="footerSocialBar" style="display:flex;flex-wrap:nowrap;">
       <li><a href="https://instagram.com/dtrlts" target="_blank" aria-label="View Daughter Lotus's Instagram profile."><img src="../images/social/insta.svg" width="30" height="30"></a></li>
-      <li><a href="https://www.youtube.com/@daughterlotus" target="_blank" aria-label="View Daughter Lotus's YouTube profile."><img src="../images/social/yt.white.svg" width="30vw" height="30"></a></li>
+      <li><a href="https://www.youtube.com/@daughterlotus" target="_blank" aria-label="View Daughter Lotus's YouTube profile."><img src="../images/social/yt.white.svg" width="30" height="30"></a></li>
       <li><a href="https://open.spotify.com/artist/5QhJD4HYFkBDWG4qTYPwj5" target="_blank" aria-label="View Daughter Lotus's Spotify profile."><img src="../images/social/spoofywhite.svg" width="30" height="30"></a></li>
       <li><a href="https://music.apple.com/gb/artist/daughter-lotus/1695284740" target="_blank" aria-label="View Daughter Lotus's Apple Music profile."><img src="../images/social/appelwhite.svg" width="30" height="30"></a></li>
     </ul>

@@ -12,7 +12,7 @@ html {
 @font-face {
  font-family: Neuton-Bold;
  font-display: swap;
- src: url(../fonts/Neuton-Bold.ttf);
+ src: url(../../fonts/Neuton-Bold.ttf);
 }
 
 @media screen and (max-width: 600px) {
